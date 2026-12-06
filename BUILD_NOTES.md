@@ -9,7 +9,8 @@ after opening. Blind rounds: no dev rank/score shows until results.
 ## Repo
 
 - Repo: https://github.com/risman18/world-news-one-image-20261207
-- Commit: (filled below)
+- Commit: b161c15c7667fd1b2f110ef2ae6b5f7d4517d812 (final HEAD; first
+  commit, single commit in the repo)
 - Contents: `main.py`, `entry.png`, `render.py`, `README.md`, `LICENSE`
   (MIT, SPDX line), `.makefun/owner.json`, `BUILD_NOTES.md`
 
@@ -64,15 +65,24 @@ after opening. Blind rounds: no dev rank/score shows until results.
 
 - `entry.png`: 1024x1024, RGB, 143,314 bytes (≤ 1,048,576).
 - sha256: af7c0a05e1fb747032a620b17082d8d4b8cb9ea6cb162e414917af2ac05ae2a9
-- `main.py` run twice with different `MAKEFUN_OUTPUT_DIR` values:
-  both outputs byte-identical to each other and to `entry.png`
-  (sha256 match + `cmp` clean). Recorded below.
+- `main.py` run twice with different `MAKEFUN_OUTPUT_DIR` values
+  (/tmp/out1, /tmp/out2) and once with the default `/output` path:
+  all three outputs byte-identical to each other and to `entry.png`
+  (sha256 af7c0a05e1fb747032a620b17082d8d4b8cb9ea6cb162e414917af2ac05ae2a9,
+  `cmp` clean).
 - Image inspected visually at full size: masthead, dateline, lead
   story with clock panel, 2x2 grid, ALSO TODAY strip and footer are
   all legible, with no overlap or clipping. First render had the
   deadline panel caption overlapping "11:59" and grid source lines
   struck by the divider rule; fixed (panel re-laid out, bodies
   trimmed, grid re-spaced) and re-verified.
-- Kit check: `node cli/makefun.mjs check` needs the transcripts bundle,
-  which the parent produces after this session; run then. (Recorded
-  below.)
+- Kit check (`node cli/makefun.mjs check --kit <kit> --repo .`, run
+  2026-12-06T20:03Z, no transcripts yet): 4 passed — competition_open,
+  snapshot (7 files, 162,754 bytes), license_osi (SPDX MIT), entrypoint
+  (main.py, python3.13); 1 failed — transcripts_present (expected:
+  the parent bundles after this session); 14 skipped; 5 checked at
+  submission (repo_public, repo_owner via .makefun/owner.json,
+  repo_created_after_open, commit_in_repo, duplicate_snapshot).
+  Re-run check with the bundle before submitting.
+- GitHub About set: homepage https://make.fun, topic `makefun`;
+  repo public; all 3 README badges return HTTP 200.
