@@ -9,8 +9,9 @@ after opening. Blind rounds: no dev rank/score shows until results.
 ## Repo
 
 - Repo: https://github.com/risman18/world-news-one-image-20261207
-- Commit: b161c15c7667fd1b2f110ef2ae6b5f7d4517d812 (final HEAD; first
-  commit, single commit in the repo)
+- Commit: first commit b161c15c7667fd1b2f110ef2ae6b5f7d4517d812 (the
+  entry); a follow-up commit records the test evidence. Submit the
+  repo's HEAD commit.
 - Contents: `main.py`, `entry.png`, `render.py`, `README.md`, `LICENSE`
   (MIT, SPDX line), `.makefun/owner.json`, `BUILD_NOTES.md`
 
